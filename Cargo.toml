@@ -1,0 +1,11 @@
+[package]
+name = "blues_harmonica_tuner_tui"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+cpal = "0.18.2"
+crossterm = "0.29.0"
+pitch-detection = "0.3.0"
+ratatui = "0.30.2"
