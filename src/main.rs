@@ -1,5 +1,6 @@
 use std::io;
 mod ui;
+mod voice;
 use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind};
 use ratatui::{
     DefaultTerminal, Frame,
