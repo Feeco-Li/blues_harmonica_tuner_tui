@@ -1,6 +1,6 @@
 use super::App;
 use ratatui::{
-    DefaultTerminal, Frame,
+    Frame,
     buffer::Buffer,
     layout::Rect,
     style::Stylize,
@@ -34,5 +34,12 @@ impl Widget for &App {
             .centered()
             .block(block)
             .render(area, buf);
+    }
+}
+
+impl App {
+    ///UI
+    pub fn draw(&self, frame: &mut Frame) {
+        frame.render_widget(self, frame.area());
     }
 }

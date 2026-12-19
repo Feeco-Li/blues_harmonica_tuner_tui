@@ -1,13 +1,5 @@
 use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind};
-use ratatui::{
-    DefaultTerminal, Frame,
-    buffer::Buffer,
-    layout::Rect,
-    style::Stylize,
-    symbols::border,
-    text::{Line, Text},
-    widgets::{Block, Paragraph, Widget},
-};
+use ratatui::DefaultTerminal;
 use std::io;
 mod ui;
 
@@ -60,10 +52,5 @@ impl App {
             _ => {}
         };
         Ok(())
-    }
-
-    ///UI
-    fn draw(&self, frame: &mut Frame) {
-        frame.render_widget(self, frame.area());
     }
 }
