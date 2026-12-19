@@ -1,4 +1,4 @@
-use crate::App;
+use super::App;
 use ratatui::{
     DefaultTerminal, Frame,
     buffer::Buffer,
