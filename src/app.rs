@@ -35,25 +35,21 @@ impl App {
         Ok(())
     }
 
-    fn handle_key_event(&mut self, key_event: KeyEvent) {
+    /// updates the application's state based on user input
+    fn handle_events(&mut self) -> io::Result<()> {
+        let Event::Key(key_event) = event::read()? else {
+            return Ok(());
+        };
+        if key_event.kind != KeyEventKind::Press {
+            return Ok(());
+        }
+
         match key_event.code {
             KeyCode::Char('q') => self.exit(),
             KeyCode::Left => self.decrement_counter(),
             KeyCode::Right => self.increment_counter(),
             _ => {}
         }
-    }
-
-    /// updates the application's state based on user input
-    fn handle_events(&mut self) -> io::Result<()> {
-        match event::read()? {
-            // it's important to check that the event is a key press event as
-            // crossterm also emits key release and repeat events on Windows.
-            Event::Key(key_event) if key_event.kind == KeyEventKind::Press => {
-                self.handle_key_event(key_event)
-            }
-            _ => {}
-        };
         Ok(())
     }
 }
