@@ -1,3 +1,5 @@
+#![allow(warnings)]
+
 use std::io;
 mod app;
 mod voice;

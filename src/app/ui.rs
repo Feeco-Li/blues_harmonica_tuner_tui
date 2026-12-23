@@ -3,9 +3,9 @@ use ratatui::{
     Frame,
     buffer::Buffer,
     layout::Rect,
-    style::Stylize,
+    style::{Modifier, Stylize},
     symbols::border,
-    text::{Line, Text},
+    text::{Line, Span, Text},
     widgets::{Block, Paragraph, Widget},
 };
 
@@ -34,6 +34,16 @@ impl Widget for &App {
             .centered()
             .block(block)
             .render(area, buf);
+
+        Paragraph::new("hello world").centered().render(
+            Rect {
+                x: 10,
+                y: 10,
+                width: 10,
+                height: 10,
+            },
+            buf,
+        );
     }
 }
 

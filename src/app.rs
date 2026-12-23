@@ -1,6 +1,6 @@
 use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind};
 use ratatui::DefaultTerminal;
-use std::{io, os::linux::raw::stat};
+use std::io;
 mod handlers;
 mod ui;
 
@@ -15,14 +15,6 @@ pub enum RunningState {
     #[default]
     Running,
     Done,
-}
-
-#[derive(PartialEq)]
-pub enum Message {
-    Increment,
-    Decrement,
-    Reset,
-    Quit,
 }
 
 impl App {
@@ -58,8 +50,8 @@ impl App {
             _ => {}
         }
 
-        print!("{:?}", modifiers);
-        print!("{:?}", state);
+        // print!("{:?}", modifiers);
+        // print!("{:?}", state);
         Ok(())
     }
 }
