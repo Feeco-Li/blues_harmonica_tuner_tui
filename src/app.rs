@@ -37,19 +37,21 @@ impl App {
 
     /// updates the application's state based on user input
     fn handle_events(&mut self) -> io::Result<()> {
-        let Event::Key(key_event) = event::read()? else {
+        let Event::Key(KeyEvent { code, kind, .. }) = event::read()? else {
             return Ok(());
         };
-        if key_event.kind != KeyEventKind::Press {
+
+        if kind != KeyEventKind::Press {
             return Ok(());
         }
 
-        match key_event.code {
+        match code {
             KeyCode::Char('q') => self.exit(),
             KeyCode::Left => self.decrement_counter(),
             KeyCode::Right => self.increment_counter(),
             _ => {}
         }
+
         Ok(())
     }
 }
