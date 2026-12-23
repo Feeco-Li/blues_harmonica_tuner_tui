@@ -1,6 +1,6 @@
 use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind};
 use ratatui::DefaultTerminal;
-use std::io;
+use std::{io, os::linux::raw::stat};
 mod handlers;
 mod ui;
 
@@ -37,7 +37,13 @@ impl App {
 
     /// updates the application's state based on user input
     fn handle_events(&mut self) -> io::Result<()> {
-        let Event::Key(KeyEvent { code, kind, .. }) = event::read()? else {
+        let Event::Key(KeyEvent {
+            code,
+            kind,
+            modifiers,
+            state,
+        }) = event::read()?
+        else {
             return Ok(());
         };
 
@@ -52,6 +58,8 @@ impl App {
             _ => {}
         }
 
+        print!("{:?}", modifiers);
+        print!("{:?}", state);
         Ok(())
     }
 }
