@@ -3,10 +3,10 @@ use ratatui::{
     Frame,
     buffer::Buffer,
     layout::Rect,
-    style::{Modifier, Stylize},
+    style::{Color, Modifier, Stylize},
     symbols::border,
     text::{Line, Span, Text},
-    widgets::{Block, Paragraph, Widget},
+    widgets::{Block, List, Paragraph, Widget},
 };
 
 impl Widget for &App {
@@ -35,7 +35,12 @@ impl Widget for &App {
             .block(block)
             .render(area, buf);
 
-        Paragraph::new("hello world").centered().render(
+        let list = List::new(["Item 1", "Item 2", "Item 3", "Item 4"])
+            .style(Color::White)
+            .highlight_style(Modifier::REVERSED)
+            .highlight_symbol("> ");
+
+        list.render(
             Rect {
                 x: 10,
                 y: 10,
