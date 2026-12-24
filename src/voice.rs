@@ -1,5 +1,32 @@
-use cpal::Data;
+use cpal::Device;
 use cpal::traits::{DeviceTrait, HostTrait};
+use cpal::{Data, Host};
+
+pub struct Voice {
+    host: Host,
+    devices: Vec<Device>,
+    selected_device: Option<Device>,
+}
+
+impl Voice {
+    pub fn new() -> Self {
+        let host = cpal::default_host();
+        let devices: Vec<Device> = host
+            .devices()
+            .expect("failed to enumerate audio devices")
+            .collect(); // collects `Devices` iterator -> Vec<Device>
+
+        for d in &devices {
+            print!("{:?}", d);
+        }
+
+        Self {
+            host,
+            devices,
+            selected_device: None,
+        }
+    }
+}
 
 pub fn init_voice() {
     let host = cpal::default_host();
