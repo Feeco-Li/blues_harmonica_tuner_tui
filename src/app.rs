@@ -1,6 +1,8 @@
 use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind};
 use ratatui::DefaultTerminal;
 use std::io;
+
+use crate::voice::Voice;
 mod handlers;
 mod ui;
 
@@ -8,6 +10,7 @@ mod ui;
 pub struct App {
     counter: u8,
     running_state: RunningState,
+    voice: Voice,
 }
 
 #[derive(Debug, Default, PartialEq, Eq)]
@@ -18,6 +21,15 @@ pub enum RunningState {
 }
 
 impl App {
+    /// create a new App instance
+    pub fn new(voice: Voice) -> Self {
+        Self {
+            counter: 0,
+            running_state: RunningState::Running,
+            voice: voice,
+        }
+    }
+
     /// runs the application's main loop until the user quits
     pub fn run(&mut self, terminal: &mut DefaultTerminal) -> io::Result<()> {
         while self.running_state != RunningState::Done {

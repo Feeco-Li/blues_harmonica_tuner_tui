@@ -1,9 +1,10 @@
 use cpal::Device;
 use cpal::traits::{DeviceTrait, HostTrait};
 use cpal::{Data, Host};
+use std::fmt;
 
+#[derive(Debug, Default)]
 pub struct Voice {
-    host: Host,
     devices: Vec<Device>,
     selected_device: Option<Device>,
 }
@@ -16,12 +17,7 @@ impl Voice {
             .expect("failed to enumerate audio devices")
             .collect(); // collects `Devices` iterator -> Vec<Device>
 
-        for d in &devices {
-            print!("{:?}", d);
-        }
-
         Self {
-            host,
             devices,
             selected_device: None,
         }

@@ -6,5 +6,5 @@ mod voice;
 
 fn main() -> io::Result<()> {
     let voice = voice::Voice::new();
-    ratatui::run(|terminal| app::App::default().run(terminal))
+    ratatui::run(|terminal| app::App::new(voice).run(terminal))
 }
