@@ -43,7 +43,6 @@ impl Widget for &App {
             .map(|device| ListItem::new(device.to_string()))
             .collect();
 
-        ///Device { pcm_id: "hw:CARD=0,DEV=8", desc: Some("HDA Intel PCH, HDMI 2\┃┃irect hardware device without any conversions"), direction: Output, _context: AlsaContext },
         let list = List::new(items)
             .style(Color::White)
             .highlight_style(Modifier::REVERSED)

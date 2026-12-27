@@ -17,6 +17,7 @@ impl Voice {
             .expect("failed to enumerate audio devices")
             .collect(); // collects `Devices` iterator -> Vec<Device>
 
+        /// Device { pcm_id: "pipewire", desc: Some( "PipeWire Sound Server",), direction: Duplex, _context: AlsaContext, },
         Self {
             host,
             devices,
