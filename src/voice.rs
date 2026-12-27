@@ -3,10 +3,10 @@ use cpal::traits::{DeviceTrait, HostTrait};
 use cpal::{Data, Host};
 use std::fmt;
 
-#[derive(Debug, Default)]
 pub struct Voice {
-    devices: Vec<Device>,
-    selected_device: Option<Device>,
+    pub host: Host,
+    pub devices: Vec<Device>,
+    pub selected_device: Option<Device>,
 }
 
 impl Voice {
@@ -18,6 +18,7 @@ impl Voice {
             .collect(); // collects `Devices` iterator -> Vec<Device>
 
         Self {
+            host,
             devices,
             selected_device: None,
         }

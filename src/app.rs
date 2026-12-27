@@ -6,7 +6,6 @@ use crate::voice::Voice;
 mod handlers;
 mod ui;
 
-#[derive(Debug, Default)]
 pub struct App {
     counter: u8,
     running_state: RunningState,

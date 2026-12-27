@@ -6,7 +6,7 @@ use ratatui::{
     style::{Color, Modifier, Stylize},
     symbols::border,
     text::{Line, Span, Text},
-    widgets::{Block, List, Paragraph, Widget},
+    widgets::{Block, List, ListItem, Paragraph, Widget},
 };
 
 impl Widget for &App {
@@ -35,17 +35,36 @@ impl Widget for &App {
             .block(block)
             .render(area, buf);
 
-        let list = List::new(["Item 1", "Item 2", "Item 3", "Item 4"])
+        let items: Vec<ListItem> = self
+            .voice
+            .devices
+            .iter()
+            .filter_map(|d| {
+                let dbg = format!("{d:?}");
+                let text = dbg
+                    .split("desc: Some(\"")
+                    .nth(1)
+                    .and_then(|s| s.split('"').next())
+                    .unwrap_or(&dbg)
+                    .split_whitespace()
+                    .collect::<Vec<_>>()
+                    .join(" ");
+                (!text.is_empty()).then(|| ListItem::new(Line::from(text)))
+            })
+            .collect();
+
+        ///Device { pcm_id: "hw:CARD=0,DEV=8", desc: Some("HDA Intel PCH, HDMI 2\┃┃irect hardware device without any conversions"), direction: Output, _context: AlsaContext },
+        let list = List::new(items)
             .style(Color::White)
             .highlight_style(Modifier::REVERSED)
             .highlight_symbol("> ");
 
         list.render(
             Rect {
-                x: 10,
-                y: 10,
-                width: 10,
-                height: 10,
+                x: 5,
+                y: 5,
+                width: buf.area.width,
+                height: buf.area.height,
             },
             buf,
         );
