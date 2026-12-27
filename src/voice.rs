@@ -5,23 +5,21 @@ use std::fmt;
 
 pub struct Voice {
     pub host: Host,
-    pub devices: Vec<Device>,
-    pub selected_device: Option<Device>,
+    pub device: Option<Device>,
 }
 
 impl Voice {
     pub fn new() -> Self {
         let host = cpal::default_host();
-        let devices: Vec<Device> = host
-            .devices()
-            .expect("failed to enumerate audio devices")
-            .collect(); // collects `Devices` iterator -> Vec<Device>
+        let device: Device = host
+            .default_input_device()
+            .expect("failed to enumerate audio devices");
 
+        print!("{:?}", device);
         /// Device { pcm_id: "pipewire", desc: Some( "PipeWire Sound Server",), direction: Duplex, _context: AlsaContext, },
         Self {
             host,
-            devices,
-            selected_device: None,
+            device: Some(device),
         }
     }
 }

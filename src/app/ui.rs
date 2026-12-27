@@ -35,28 +35,6 @@ impl Widget for &App {
             .centered()
             .block(block)
             .render(area, buf);
-
-        let items: Vec<ListItem> = self
-            .voice
-            .devices
-            .iter()
-            .map(|device| ListItem::new(device.to_string()))
-            .collect();
-
-        let list = List::new(items)
-            .style(Color::White)
-            .highlight_style(Modifier::REVERSED)
-            .highlight_symbol("> ");
-
-        list.render(
-            Rect {
-                x: 5,
-                y: 5,
-                width: buf.area.width,
-                height: buf.area.height,
-            },
-            buf,
-        );
     }
 }
 
