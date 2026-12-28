@@ -14,4 +14,8 @@ impl App {
     pub fn decrement_counter(&mut self) {
         self.counter -= 1;
     }
+
+    pub fn start_streaming(&mut self) {
+        self.voice.start_streaming();
+    }
 }

@@ -58,6 +58,7 @@ impl App {
             KeyCode::Char('q') => self.exit(),
             KeyCode::Left => self.decrement_counter(),
             KeyCode::Right => self.increment_counter(),
+            KeyCode::Backspace => self.start_streaming(),
             _ => {}
         }
 
