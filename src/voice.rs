@@ -39,7 +39,7 @@ impl Voice {
                 support_config.into(),
                 move |data: &[f32], _: &cpal::InputCallbackInfo| {
                     // Read input samples from `data` here.
-                    println!("stream buffer");
+                    println!("{:?}", data[0]);
                 },
                 move |err| {
                     eprintln!("stream error: {err}");
