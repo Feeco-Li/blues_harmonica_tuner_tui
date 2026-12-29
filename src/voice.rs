@@ -25,18 +25,13 @@ impl Voice {
 
     pub fn start_streaming(&mut self) {
         let device = self.device.as_ref().expect("No input device found");
-        let mut supported_config_range = device
-            .supported_input_configs()
+        let mut supported_config = device
+            .default_input_config()
             .expect("Not supported config range");
-
-        let support_config = supported_config_range
-            .next()
-            .expect("No supported config?!")
-            .with_max_sample_rate();
 
         let stream = device
             .build_input_stream(
-                support_config.into(),
+                supported_config.into(),
                 move |data: &[f32], _: &cpal::InputCallbackInfo| {
                     // Read input samples from `data` here.
                     println!("{:?}", data[0]);
