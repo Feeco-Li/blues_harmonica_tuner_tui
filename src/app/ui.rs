@@ -31,15 +31,6 @@ impl Widget for &App {
             self.counter.to_string().yellow(),
         ])]);
 
-        let mut last_state = None;
-
-        // Inside your loop:
-        let is_active = self.voice.stream.is_some();
-        if Some(is_active) != last_state {
-            last_state = Some(is_active);
-            println!("stream active: {is_active}");
-        }
-
         Paragraph::new(counter_text)
             .centered()
             .block(block)
